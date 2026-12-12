@@ -1,18 +1,18 @@
 import React from 'react';
 import { BRANCH_IDS, BRANDS } from '../data/brands';
 
-export function Navbar({ activeBrandId, onNavigate }) {
+export function Navbar({ activeBrandId, activeHighlightId, onSelectBranch, onNavigateHome }) {
   const origin = BRANDS.origin;
-  const activeBrand = BRANDS[activeBrandId];
+  const highlighted = BRANDS[activeHighlightId] || origin;
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="nav-brand-group">
           <button
             type="button"
             className="nav-logo-btn"
-            onClick={() => onNavigate('origin')}
+            onClick={onNavigateHome}
             aria-label="Go to Odd Origin Hub"
           >
             <img
@@ -21,16 +21,9 @@ export function Navbar({ activeBrandId, onNavigate }) {
               className="nav-logo-img"
             />
           </button>
-          {activeBrandId !== 'origin' && (
-            <span
-              className="branch-role-badge"
-              style={{
-                '--card-primary': activeBrand.colors.primary,
-                background: 'color-mix(in srgb, var(--primary) 16%, transparent)',
-                borderColor: 'color-mix(in srgb, var(--primary) 45%, transparent)',
-              }}
-            >
-              / {activeBrand.shortName}
+          {activeHighlightId !== 'origin' && (
+            <span className="branch-role-badge">
+              / {highlighted.shortName}
             </span>
           )}
         </div>
@@ -38,14 +31,16 @@ export function Navbar({ activeBrandId, onNavigate }) {
         <nav className="nav-links" aria-label="Branch navigation">
           {BRANCH_IDS.map((id) => {
             const brand = BRANDS[id];
-            const isActive = id === activeBrandId;
+            const isActive = id === activeHighlightId && activeBrandId !== 'origin'
+              ? true
+              : id === activeHighlightId;
             return (
               <button
                 key={id}
                 type="button"
                 className={`nav-pill ${isActive ? 'is-active' : ''}`}
                 style={{ '--pill-color': brand.colors.primary }}
-                onClick={() => onNavigate(id)}
+                onClick={() => onSelectBranch(id)}
               >
                 <span className="nav-dot" aria-hidden="true" />
                 <span>{brand.shortName}</span>

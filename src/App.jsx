@@ -18,11 +18,19 @@ function resolveBrandFromLocation() {
 
 export function App() {
   const [activeBrandId, setActiveBrandId] = useState(resolveBrandFromLocation);
-  const activeBrand = BRANDS[activeBrandId];
+  const [scrollThemeId, setScrollThemeId] = useState('origin');
+
+  const themeBrandId = activeBrandId === 'origin' ? scrollThemeId : activeBrandId;
+  const themeBrand = BRANDS[themeBrandId] || BRANDS.origin;
+  const pageBrand = BRANDS[activeBrandId] || BRANDS.origin;
 
   useEffect(() => {
     const onHashChange = () => {
-      setActiveBrandId(resolveBrandFromLocation());
+      const next = resolveBrandFromLocation();
+      setActiveBrandId(next);
+      if (next === 'origin') {
+        setScrollThemeId('origin');
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -30,27 +38,41 @@ export function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--primary', activeBrand.colors.primary);
-    root.style.setProperty('--accent', activeBrand.colors.accent);
-    root.style.setProperty('--cream', activeBrand.colors.cream);
-    root.style.setProperty('--bg', activeBrand.colors.dark);
+    root.style.setProperty('--primary', themeBrand.colors.primary);
+    root.style.setProperty('--accent', themeBrand.colors.accent);
+    root.style.setProperty('--cream', themeBrand.colors.cream);
+    root.style.setProperty('--bg', themeBrand.colors.dark);
 
     document.title =
-      activeBrand.id === 'origin'
+      activeBrandId === 'origin'
         ? 'Odd Origin — Hub for Odd Studios, Odd Code & Odd Team'
-        : `${activeBrand.name} — ${activeBrand.role} | Odd Origin`;
+        : `${pageBrand.name} — ${pageBrand.role} | Odd Origin`;
 
     const faviconEl = document.querySelector('link[rel="icon"]');
     if (faviconEl) {
-      faviconEl.setAttribute('href', activeBrand.assets.favicon);
+      faviconEl.setAttribute('href', themeBrand.assets.favicon);
     }
-  }, [activeBrand]);
+  }, [activeBrandId, pageBrand, themeBrand]);
 
   const handleNavigate = (brandId) => {
     const target = BRANDS[brandId] ? brandId : 'origin';
     setActiveBrandId(target);
+    if (target === 'origin') {
+      setScrollThemeId('origin');
+    }
     window.location.hash = target === 'origin' ? '#/' : `#/${target}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavbarBranchSelect = (branchId) => {
+    if (activeBrandId === 'origin') {
+      const el = document.getElementById(`chapter-${branchId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    handleNavigate(branchId);
   };
 
   return (
@@ -61,14 +83,23 @@ export function App() {
         <div className="ambient-grid" />
       </div>
 
-      <Navbar activeBrandId={activeBrandId} onNavigate={handleNavigate} />
+      <Navbar
+        activeBrandId={activeBrandId}
+        activeHighlightId={themeBrandId}
+        onSelectBranch={handleNavbarBranchSelect}
+        onNavigateHome={() => handleNavigate('origin')}
+      />
 
       <main className="main-content">
         <div className="container">
           {activeBrandId === 'origin' ? (
-            <HubView onNavigate={handleNavigate} />
+            <HubView
+              activeScrollId={scrollThemeId}
+              onScrollSectionChange={setScrollThemeId}
+              onNavigate={handleNavigate}
+            />
           ) : (
-            <BranchView brand={activeBrand} onNavigate={handleNavigate} />
+            <BranchView brand={pageBrand} onNavigate={handleNavigate} />
           )}
         </div>
       </main>

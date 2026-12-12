@@ -1,14 +1,68 @@
-import React from 'react';
-import { ArrowRight, Compass, Layers } from 'lucide-react';
-import { BRANCH_IDS, BRANDS } from '../data/brands';
+import React, { useEffect } from 'react';
+import { ArrowDown, ArrowRight, Compass, Layers } from 'lucide-react';
+import { ALL_BRAND_IDS, BRANCH_IDS, BRANDS } from '../data/brands';
 import { BrandKitSection } from './BrandKitSection';
 
-export function HubView({ onNavigate }) {
+export function HubView({ activeScrollId, onScrollSectionChange, onNavigate }) {
   const origin = BRANDS.origin;
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('[data-brand-section]'));
+    if (sections.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const id = visible[0].target.getAttribute('data-brand-section');
+          if (id && BRANDS[id]) {
+            onScrollSectionChange(id);
+          }
+        }
+      },
+      {
+        rootMargin: '-32% 0px -32% 0px',
+        threshold: [0.15, 0.35, 0.6],
+      }
+    );
+
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [onScrollSectionChange]);
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(`chapter-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
-      <section className="hero">
+      <aside className="scroll-rail" aria-label="Homepage sections">
+        {ALL_BRAND_IDS.map((id) => {
+          const brand = BRANDS[id];
+          const isActive = activeScrollId === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={`rail-item ${isActive ? 'is-active' : ''}`}
+              style={{ '--rail-color': brand.colors.primary }}
+              onClick={() => scrollToSection(id)}
+              aria-label={`Jump to ${brand.name}`}
+            >
+              <span className="rail-dot" />
+              <span className="rail-tooltip">{brand.name}</span>
+            </button>
+          );
+        })}
+      </aside>
+
+      <section id="chapter-origin" data-brand-section="origin" className="hero">
         <div>
           <div className="eyebrow">
             <Compass size={14} />
@@ -19,10 +73,14 @@ export function HubView({ onNavigate }) {
           </h1>
           <p className="hero-lead">{origin.summary}</p>
           <div className="hero-actions">
-            <a href="#branches" className="btn btn-primary">
-              <span>Explore Branches</span>
-              <ArrowRight size={17} />
-            </a>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => scrollToSection('studios')}
+            >
+              <span>Scroll the Branches</span>
+              <ArrowDown size={17} />
+            </button>
             <a href="#brand-kit" className="btn btn-secondary">
               <Layers size={17} />
               <span>Brand System</span>
@@ -37,97 +95,90 @@ export function HubView({ onNavigate }) {
             alt="Odd Origin Mascot"
             className="hero-mascot"
           />
+          <div className="visual-meta-bar">
+            <img src={origin.assets.symbolPrimary} alt="" className="visual-symbol" />
+            <span className="swatch-pair">
+              <span className="swatch-dot" style={{ backgroundColor: origin.colors.primary }} />
+              <span className="swatch-dot" style={{ backgroundColor: origin.colors.accent }} />
+              <span>{origin.colors.primary}</span>
+            </span>
+          </div>
         </div>
       </section>
 
-      <section className="section" id="branches">
-        <div className="section-header">
-          <div>
-            <div className="section-kicker">Three Branches</div>
-            <h2 className="section-title">Enter an Odd Branch</h2>
-          </div>
-          <p className="section-subtitle">
-            Each branch carries its own focus, mascot, and palette. Select one to switch into its dedicated space.
-          </p>
-        </div>
-
-        <div className="branch-grid">
-          {BRANCH_IDS.map((id) => {
-            const branch = BRANDS[id];
-            return (
-              <button
-                key={id}
-                type="button"
-                className="branch-card"
-                style={{ '--card-primary': branch.colors.primary }}
-                onClick={() => onNavigate(id)}
-              >
-                <div className="branch-card-top">
-                  <span className="branch-role-badge">{branch.role}</span>
-                  <img
-                    src={branch.assets.symbolPrimary}
-                    alt=""
-                    className="branch-symbol"
-                  />
+      {BRANCH_IDS.map((id, index) => {
+        const branch = BRANDS[id];
+        const isReversed = index % 2 === 1;
+        return (
+          <section
+            key={id}
+            id={`chapter-${id}`}
+            data-brand-section={id}
+            className="chapter-section"
+          >
+            <div className={`chapter-grid ${isReversed ? 'is-reversed' : ''}`}>
+              <div>
+                <div className="eyebrow">
+                  <span>0{index + 1} / {branch.role}</span>
                 </div>
-
-                <div className="branch-mascot-wrap">
-                  <img
-                    src={branch.assets.mascot}
-                    alt={`${branch.name} mascot`}
-                    className="branch-mascot"
-                  />
-                </div>
-
                 <img
                   src={branch.assets.horizontalLight}
                   alt={branch.name}
-                  className="branch-logo"
+                  className="chapter-logo"
                 />
-                <p className="branch-summary">{branch.summary}</p>
+                <h2 className="chapter-title">
+                  <span className="hero-title-accent">{branch.tagline}</span>
+                </h2>
+                <p className="hero-lead">{branch.description}</p>
 
-                <div className="branch-card-footer">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <span>Open {branch.shortName}</span>
-                    <ArrowRight size={15} />
-                  </span>
-                  <span className="swatch-pair" aria-hidden="true">
-                    <span
-                      className="swatch-dot"
-                      style={{ backgroundColor: branch.colors.primary }}
-                    />
-                    <span
-                      className="swatch-dot"
-                      style={{ backgroundColor: branch.colors.accent }}
-                    />
+                <div className="chapter-pillars">
+                  {branch.pillars.map((pillar) => (
+                    <div key={pillar.title} className="chapter-pillar-item">
+                      <span className="chapter-pillar-dot" aria-hidden="true" />
+                      <div>
+                        <div className="chapter-pillar-title">{pillar.title}</div>
+                        <div className="chapter-pillar-detail">{pillar.detail}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hero-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => onNavigate(id)}
+                  >
+                    <span>Open {branch.name}</span>
+                    <ArrowRight size={17} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="hero-visual">
+                <div className="hero-orbit-ring" aria-hidden="true" />
+                <img
+                  src={branch.assets.mascot}
+                  alt={`${branch.name} Mascot`}
+                  className="hero-mascot"
+                />
+                <div className="visual-meta-bar">
+                  <img src={branch.assets.symbolPrimary} alt="" className="visual-symbol" />
+                  <span className="swatch-pair">
+                    <span className="swatch-dot" style={{ backgroundColor: branch.colors.primary }} />
+                    <span className="swatch-dot" style={{ backgroundColor: branch.colors.accent }} />
+                    <span>{branch.colors.primary}</span>
                   </span>
                 </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-header">
-          <div>
-            <div className="section-kicker">Architecture</div>
-            <h2 className="section-title">How Odd Origin Connects</h2>
-          </div>
-        </div>
-
-        <div className="pillars-grid">
-          {origin.pillars.map((pillar, idx) => (
-            <div key={pillar.title} className="pillar-card">
-              <div className="pillar-index">0{idx + 1}</div>
-              <h3 className="pillar-title">{pillar.title}</h3>
-              <p className="pillar-detail">{pillar.detail}</p>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        );
+      })}
 
-      <BrandKitSection brand={origin} />
+      <div data-brand-section="origin">
+        <BrandKitSection brand={origin} />
+      </div>
     </>
   );
 }
