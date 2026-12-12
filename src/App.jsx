@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ALL_BRAND_IDS, BRANDS } from './data/brands';
+import { ALL_BRAND_IDS, BRANCH_IDS, BRANDS } from './data/brands';
 import { Navbar } from './components/Navbar';
 import { HubView } from './components/HubView';
 import { BranchView } from './components/BranchView';
@@ -75,9 +75,15 @@ export function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>Odd Origin Ecosystem — {activeBrand.name}</span>
+          <button
+            type="button"
+            className="footer-link"
+            onClick={() => handleNavigate('origin')}
+          >
+            Odd Origin Hub
+          </button>
           <div className="footer-branches">
-            {ALL_BRAND_IDS.map((id) => (
+            {BRANCH_IDS.map((id) => (
               <button
                 key={id}
                 type="button"
