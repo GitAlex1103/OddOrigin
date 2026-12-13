@@ -420,34 +420,55 @@ button {
   border-color: color-mix(in srgb, var(--primary) 45%, transparent);
 }
 
-/* Visual Showcase Card */
+/* Visual Showcase Stage (borderless, blended into the page canvas) */
 .hero-visual {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 36px 28px 24px;
+  gap: 22px;
+  padding: 28px 16px 16px;
   border-radius: var(--radius-xl);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   background: radial-gradient(
-    circle at 50% 40%,
-    color-mix(in srgb, var(--primary) 20%, transparent),
-    rgba(255, 255, 255, 0.025) 72%
+    circle,
+    color-mix(in srgb, var(--primary) 26%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 12%, transparent) 42%,
+    transparent 72%
   );
-  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
-  overflow: hidden;
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero-orbit-ring {
   position: absolute;
   width: 340px;
   height: 340px;
+  top: 44%;
+  left: 50%;
+  margin-top: -170px;
+  margin-left: -170px;
   border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
-  animation: spinSlow 28s linear infinite;
+  border: 1px dashed color-mix(in srgb, var(--accent) 34%, transparent);
+  animation: spinSlow 32s linear infinite;
   pointer-events: none;
+  z-index: 0;
 }
 
 @keyframes spinSlow {
@@ -459,14 +480,25 @@ button {
   }
 }
 
+@keyframes floatMascot {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 .hero-mascot {
   position: relative;
   z-index: 1;
-  width: min(270px, 100%);
-  max-height: 260px;
+  width: min(320px, 100%);
+  max-height: 300px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 16px 38px color-mix(in srgb, var(--primary) 34%, rgba(0, 0, 0, 0.7)));
+  animation: floatMascot 6s ease-in-out infinite;
 }
 
 .visual-meta-bar {
