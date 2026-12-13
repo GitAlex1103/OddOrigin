@@ -100,7 +100,7 @@ export const BRANDS = {
       symbolPrimary: './assets/origin/Symbols/symbol_blue.svg',
       symbolLight: './assets/origin/Symbols/symbol_light.svg',
       symbolAccent: './assets/origin/Symbols/symbol_crimson.svg',
-      mascot: './assets/origin/Artwork/Primary_Mascot.png',
+      mascot: './assets/origin/Artwork/web_mascot.png',
       horizontalArt: './assets/origin/Artwork/Primary_Horizontal.png',
       signatureArt: './assets/origin/Artwork/Blue_Red_Signature.png',
       profile: './assets/origin/Profile_256.png',
