@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Resolution-independent native recreation of Odd_Origin_Intro:
- * 1. "ring"    (0ms–850ms)  : Fluid blue/crimson waves + SVG orbital ring traces in.
- * 2. "mascot"  (850ms–1750ms): Crisp Odd Origin mascot blooms inside the ring.
- * 3. "lockup"  (1750ms–3350ms): Mascot glides left, vector "Odd ORIGIN" wordmark +
- *                               divider + "A company built for the unexpected." + crimson underline draw in.
- * 4. "exiting" (3350ms–4350ms): Smooth blur-push dissolve directly into the rising homepage.
+ * Combined crisp native intro:
+ * 1. "ring"    (0ms–720ms)  : Fluid blue/crimson backdrop + actual Odd Origin red ring swoops in
+ *                             along its natural orbital curve.
+ * 2. "ghost"   (720ms–1620ms): White Odd Origin ghost rises up out of the inside of the red ring.
+ * 3. "lockup"  (1620ms–3450ms): Assembled mascot glides left to reveal vector "Odd ORIGIN" +
+ *                               divider + "A company built for the unexpected." + crimson underline.
+ * 4. "exiting" (3450ms–4450ms): Smooth blur-push dissolve directly into the rising homepage.
  */
 export function IntroSequence({ onStartExit, onComplete }) {
   const [phase, setPhase] = useState('ring');
@@ -44,9 +45,9 @@ export function IntroSequence({ onStartExit, onComplete }) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const t1 = setTimeout(() => setPhase('mascot'), 760);
+    const t1 = setTimeout(() => setPhase('ghost'), 680);
     const t2 = setTimeout(() => setPhase('lockup'), 1620);
-    const t3 = setTimeout(() => startExit(false), 3450);
+    const t3 = setTimeout(() => startExit(false), 3500);
 
     return () => {
       clearTimeout(t1);
@@ -57,7 +58,7 @@ export function IntroSequence({ onStartExit, onComplete }) {
   }, []);
 
   const isExiting = phase === 'exiting';
-  const showMascot = phase === 'mascot' || phase === 'lockup' || isExiting;
+  const showGhost = phase === 'ghost' || phase === 'lockup' || isExiting;
   const showLockup = phase === 'lockup' || isExiting;
 
   return (
@@ -66,7 +67,6 @@ export function IntroSequence({ onStartExit, onComplete }) {
       role="presentation"
       aria-label="Odd Origin Intro"
     >
-      {/* Crisp fluid blue/crimson layered CSS atmosphere — zero video compression */}
       <div className="intro-wave-bg" aria-hidden="true">
         <div className="intro-wave intro-wave--blue-tl" />
         <div className="intro-wave intro-wave--blue-bl" />
@@ -75,7 +75,7 @@ export function IntroSequence({ onStartExit, onComplete }) {
         <div className="intro-starfield" />
       </div>
 
-      {/* Beat 1: Crisp vector orbital ring tracing itself in center */}
+      {/* Tilted vector orbital trace matching the exact angle of the Odd Origin logo's red ring */}
       <svg
         className={`intro-orbit-svg ${showLockup ? 'is-faded' : ''}`}
         viewBox="0 0 360 180"
@@ -86,25 +86,36 @@ export function IntroSequence({ onStartExit, onComplete }) {
           cx="180"
           cy="90"
           rx="148"
-          ry="58"
+          ry="54"
           className="intro-orbit-track"
         />
         <ellipse
           cx="180"
           cy="90"
           rx="148"
-          ry="58"
+          ry="54"
           className="intro-orbit-comet"
         />
       </svg>
 
-      {/* Beats 2 & 3: Crisp responsive lockup that fits every screen size */}
+      {/* Responsive lockup: Ring swoops in -> Ghost rises out of ring -> Wordmark & tagline expand */}
       <div className={`intro-lockup ${showLockup ? 'is-expanded' : ''}`}>
-        <div className={`intro-brand-mark ${showMascot ? 'is-visible' : ''}`}>
+        <div className="intro-brand-mark">
+          {/* Ghost clipped to the tilted plane of the red ring so it emerges from inside it */}
+          <div className={`intro-ghost-clip ${showLockup ? 'is-unclipped' : ''}`}>
+            <img
+              src="./assets/origin/Artwork/intro_ghost.png"
+              alt="Odd Origin Mascot"
+              className={`intro-layer-img intro-ghost-layer ${showGhost ? 'is-risen' : ''}`}
+            />
+          </div>
+
+          {/* Actual red orbital ring from the Odd Origin logo swooping in front */}
           <img
-            src="./assets/origin/Artwork/web_mascot.png"
-            alt="Odd Origin Mascot"
-            className="intro-mascot-img"
+            src="./assets/origin/Artwork/intro_ring.png"
+            alt=""
+            aria-hidden="true"
+            className="intro-layer-img intro-ring-layer"
           />
         </div>
 
