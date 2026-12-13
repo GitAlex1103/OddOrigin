@@ -7,7 +7,7 @@ export const BRANDS = {
     role: 'Central Hub',
     tagline: 'Where every Odd branch begins.',
     summary:
-      'Odd Origin is the central hub uniting creative media, software engineering, and community under one cohesive identity.',
+      'Odd Origin is the central hub uniting creative media, software engineering, and competitive esports under one cohesive identity.',
     description:
       'Built on a deep void canvas with electric blue and crimson orbit accents, Odd Origin serves as the home base and launchpad for Odd Studios, Odd Code, and Odd Team.',
     colors: {
@@ -149,12 +149,12 @@ export const BRANDS = {
     route: '/team',
     name: 'Odd Team',
     shortName: 'Team',
-    role: 'Roster & Community',
-    tagline: 'The crew, collaborators, and community behind Odd.',
+    role: 'Esports & Competitive',
+    tagline: 'Competitive rosters, tournaments, and arena energy.',
     summary:
-      'The people and community branch — bringing together creators, engineers, and supporters around shared releases.',
+      'The competitive gaming and esports branch — fielding rosters, tournament runs, and high-stakes play.',
     description:
-      'Odd Team is the human core of the hub. Marked by crimson smoke and violet accents, it connects the roster, contributors, and community spaces.',
+      'Odd Team is the competitive esports arm of the hub. Marked by crimson smoke and violet accents, it unites rosters, tournament campaigns, and the competitive community.',
     colors: {
       primary: '#DC143C',
       accent: '#8B3DFF',
@@ -176,19 +176,19 @@ export const BRANDS = {
     },
     pillars: [
       {
-        title: 'Core Roster',
+        title: 'Competitive Rosters',
         detail:
-          'Designers, developers, and creators collaborating across Studios and Code.',
+          'Players and squads representing Odd across competitive titles and ranked ladders.',
       },
       {
-        title: 'Community Hub',
+        title: 'Tournaments & Events',
         detail:
-          'Updates, announcements, and spaces for supporters and contributors to connect.',
+          'Brackets, scrims, showmatches, and live tournament runs.',
       },
       {
-        title: 'Shared Culture',
+        title: 'Esports Community',
         detail:
-          'Built around curiosity, craft, and shipping memorable projects together.',
+          'Match updates, highlight drops, and a home for supporters and scrim partners.',
       },
     ],
   },
