@@ -1,18 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BRANDS } from '../data/brands';
 
 /**
- * 3-beat animated intro:
- * 1. "circle"  (0ms–550ms)   : Orbital portal ring sweeps into center.
- * 2. "emerge"  (550ms–1400ms): Ghost rises & emerges from inside the circle.
- * 3. "settle"  (1400ms–2300ms): Backdrop fades to reveal the homepage while the
- *                               logo smoothly flies into #hero-mascot-target.
+ * 3-beat logo-native animated intro:
+ * 1. "swoop"  (0ms–580ms)   : The actual red orbital ring from the Odd Origin logo swoops in.
+ * 2. "emerge" (580ms–1480ms): The white Odd Origin ghost rises up out of the inside of the red ring.
+ * 3. "settle" (1480ms–2400ms): The dark backdrop fades to reveal the homepage while the assembled
+ *                              logo smoothly glides into #hero-mascot-target.
  */
 export function IntroSequence({ onComplete }) {
-  const [phase, setPhase] = useState('circle');
+  const [phase, setPhase] = useState('swoop');
   const [settleStyle, setSettleStyle] = useState(null);
-  const stageRef = useRef(null);
-  const logoRef = useRef(null);
+  const assemblyRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -30,26 +28,26 @@ export function IntroSequence({ onComplete }) {
 
     const t1 = setTimeout(() => {
       setPhase('emerge');
-    }, 520);
+    }, 580);
 
     let raf1 = null;
     let raf2 = null;
 
     const t2 = setTimeout(() => {
       const targetEl = document.getElementById('hero-mascot-target');
-      const logoEl = logoRef.current;
+      const assemblyEl = assemblyRef.current;
 
       let nextTransform = null;
-      if (targetEl && logoEl) {
+      if (targetEl && assemblyEl) {
         const targetRect = targetEl.getBoundingClientRect();
-        const logoRect = logoEl.getBoundingClientRect();
+        const assemblyRect = assemblyEl.getBoundingClientRect();
 
-        if (targetRect.width > 0 && logoRect.width > 0) {
+        if (targetRect.width > 0 && assemblyRect.width > 0) {
           const dx =
-            targetRect.left + targetRect.width / 2 - (logoRect.left + logoRect.width / 2);
+            targetRect.left + targetRect.width / 2 - (assemblyRect.left + assemblyRect.width / 2);
           const dy =
-            targetRect.top + targetRect.height / 2 - (logoRect.top + logoRect.height / 2);
-          const scale = targetRect.width / logoRect.width;
+            targetRect.top + targetRect.height / 2 - (assemblyRect.top + assemblyRect.height / 2);
+          const scale = targetRect.width / assemblyRect.width;
 
           nextTransform = {
             transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`,
@@ -67,11 +65,11 @@ export function IntroSequence({ onComplete }) {
           });
         });
       }
-    }, 1450);
+    }, 1500);
 
     const t3 = setTimeout(() => {
       onComplete();
-    }, 2400);
+    }, 2420);
 
     return () => {
       clearTimeout(t1);
@@ -90,33 +88,35 @@ export function IntroSequence({ onComplete }) {
 
   return (
     <div
-      ref={stageRef}
       className={`intro-overlay intro-phase--${phase}`}
       role="presentation"
       aria-label="Odd Origin Intro Animation"
     >
       <div className="intro-backdrop" />
 
-      <div className="intro-center-stage">
-        {/* The orbital portal circle */}
-        <div className="intro-portal-ring" aria-hidden="true">
-          <div className="intro-portal-inner-glow" />
+      <div
+        ref={assemblyRef}
+        className="intro-logo-assembly"
+        style={phase === 'settle' && settleStyle ? settleStyle : undefined}
+      >
+        <div className="intro-ambient-halo" aria-hidden="true" />
+
+        {/* Ghost layer clipped to the tilted plane of the red ring so it rises from inside it */}
+        <div className="intro-ghost-clip">
+          <img
+            src="./assets/origin/Artwork/intro_ghost.png"
+            alt="Odd Origin Ghost"
+            className="intro-layer-img intro-ghost-layer"
+          />
         </div>
 
-        {/* Circular aperture so the ghost genuinely emerges from inside the circle */}
-        <div className="intro-aperture">
-          <div
-            ref={logoRef}
-            className="intro-ghost-wrap"
-            style={phase === 'settle' && settleStyle ? settleStyle : undefined}
-          >
-            <img
-              src={BRANDS.origin.assets.mascot}
-              alt="Odd Origin"
-              className="intro-ghost-img"
-            />
-          </div>
-        </div>
+        {/* Actual red orbital ring from the Odd Origin logo — sits in front of the ghost's base */}
+        <img
+          src="./assets/origin/Artwork/intro_ring.png"
+          alt=""
+          aria-hidden="true"
+          className="intro-layer-img intro-ring-layer"
+        />
       </div>
 
       {phase !== 'settle' && (

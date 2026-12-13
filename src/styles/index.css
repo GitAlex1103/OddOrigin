@@ -510,7 +510,7 @@ button {
 }
 
 /* =========================================================
-   3-Beat Animated Intro Sequence
+   3-Beat Logo-Native Animated Intro Sequence
    ========================================================= */
 .intro-overlay {
   position: fixed;
@@ -542,133 +542,126 @@ button {
   opacity: 0;
 }
 
-.intro-center-stage {
+/* Exact 1024x840 aspect-ratio assembly matching #hero-mascot-target */
+.intro-logo-assembly {
   position: relative;
-  width: 300px;
-  height: 300px;
+  width: min(330px, 78vw);
+  aspect-ratio: 1024 / 840;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform;
 }
 
-/* Beat 1: The orbital portal circle enters the screen */
-.intro-portal-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2.5px solid rgba(220, 20, 60, 0.92);
-  box-shadow:
-    0 0 38px rgba(220, 20, 60, 0.45),
-    0 0 70px rgba(35, 124, 255, 0.35),
-    inset 0 0 42px rgba(35, 124, 255, 0.3);
-  animation: introCircleEnter 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+.intro-phase--settle .intro-logo-assembly {
+  transition: transform 840ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.intro-portal-inner-glow {
+.intro-ambient-halo {
   position: absolute;
-  inset: 14px;
+  width: 120%;
+  height: 120%;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 50% 50%,
-    rgba(35, 124, 255, 0.32) 0%,
-    rgba(220, 20, 60, 0.14) 52%,
-    transparent 74%
+    circle,
+    rgba(220, 20, 60, 0.22) 0%,
+    rgba(35, 124, 255, 0.16) 42%,
+    transparent 70%
   );
-  filter: blur(8px);
+  filter: blur(28px);
+  opacity: 0;
+  animation: introHaloIn 700ms ease forwards;
+  transition: opacity 600ms ease;
+  pointer-events: none;
 }
 
-@keyframes introCircleEnter {
+@keyframes introHaloIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-phase--settle .intro-ambient-halo {
+  opacity: 0;
+}
+
+.intro-layer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  pointer-events: none;
+}
+
+/* Beat 1: The actual red orbital ring from the logo swoops in */
+.intro-ring-layer {
+  z-index: 2;
+  filter: drop-shadow(0 12px 28px rgba(220, 20, 60, 0.45));
+  animation: introRingSwoop 660ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes introRingSwoop {
   0% {
     opacity: 0;
-    transform: translate3d(-42vw, 18vh, 0) scale(0.22) rotate(-90deg);
+    transform: translate3d(-48vw, 18vh, 0) rotate(-32deg) scale(0.48);
   }
-  70% {
+  72% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1.06) rotate(8deg);
+    transform: translate3d(10px, -6px, 0) rotate(5deg) scale(1.05);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
 }
 
-.intro-phase--emerge .intro-portal-ring {
-  box-shadow:
-    0 0 54px rgba(220, 20, 60, 0.62),
-    0 0 95px rgba(35, 124, 255, 0.48),
-    inset 0 0 55px rgba(35, 124, 255, 0.42);
+/* Beat 2: Ghost clipped along the tilted plane of the red ring so it rises from inside it */
+.intro-ghost-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 53%, 22% 84%, 0 84%);
 }
 
-.intro-phase--settle .intro-portal-ring {
-  opacity: 0;
-  transform: scale(1.45);
-}
-
-/* Circular aperture so the ghost genuinely emerges from inside the circle */
-.intro-aperture {
-  position: relative;
-  width: 300px;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: circle(146px at 50% 50%);
-  transition: clip-path 320ms ease;
-}
-
-.intro-phase--settle .intro-aperture {
+.intro-phase--settle .intro-ghost-clip {
   clip-path: none;
-  overflow: visible;
 }
 
-/* Beat 2 & 3: Ghost rises from inside the circle, then settles into hero target */
-.intro-ghost-wrap {
-  width: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.intro-ghost-layer {
   opacity: 0;
-  transform: translate3d(0, 125px, 0) scale(0.42);
-  will-change: transform, opacity;
+  transform: translate3d(-16px, 115px, 0) scale(0.76);
+  filter: drop-shadow(0 14px 32px rgba(35, 124, 255, 0.38));
 }
 
-.intro-phase--emerge .intro-ghost-wrap {
-  animation: introGhostEmerge 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.intro-phase--emerge .intro-ghost-layer,
+.intro-phase--settle .intro-ghost-layer {
+  animation: introGhostRise 840ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes introGhostEmerge {
+@keyframes introGhostRise {
   0% {
     opacity: 0;
-    transform: translate3d(0, 125px, 0) scale(0.42);
+    transform: translate3d(-16px, 115px, 0) scale(0.76);
   }
-  38% {
+  30% {
     opacity: 1;
   }
-  75% {
+  76% {
     opacity: 1;
-    transform: translate3d(0, -10px, 0) scale(1.06);
+    transform: translate3d(2px, -8px, 0) scale(1.03);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-}
-
-.intro-phase--settle .intro-ghost-wrap {
-  opacity: 1;
-  animation: none;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition: transform 840ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.intro-ghost-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  image-rendering: -webkit-optimize-contrast;
-  filter: drop-shadow(0 18px 42px rgba(35, 124, 255, 0.42));
 }
 
 .intro-skip-btn {
