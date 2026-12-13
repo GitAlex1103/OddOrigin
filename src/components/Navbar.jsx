@@ -1,7 +1,7 @@
 import React from 'react';
 import { BRANCH_IDS, BRANDS } from '../data/brands';
 
-export function Navbar({ activeBrandId, activeHighlightId, onSelectBranch, onNavigateHome }) {
+export function Navbar({ activeBrandId, activeHighlightId, onSelectBranch, onNavigateHome, onJumpRoadmap }) {
   const origin = BRANDS.origin;
   const highlighted = BRANDS[activeHighlightId] || origin;
 
@@ -31,9 +31,7 @@ export function Navbar({ activeBrandId, activeHighlightId, onSelectBranch, onNav
         <nav className="nav-links" aria-label="Branch navigation">
           {BRANCH_IDS.map((id) => {
             const brand = BRANDS[id];
-            const isActive = id === activeHighlightId && activeBrandId !== 'origin'
-              ? true
-              : id === activeHighlightId;
+            const isActive = id === activeHighlightId && (activeBrandId !== 'origin' || activeHighlightId === id);
             return (
               <button
                 key={id}
@@ -47,6 +45,13 @@ export function Navbar({ activeBrandId, activeHighlightId, onSelectBranch, onNav
               </button>
             );
           })}
+          <button
+            type="button"
+            className="nav-roadmap-link"
+            onClick={onJumpRoadmap}
+          >
+            Roadmap
+          </button>
         </nav>
       </div>
     </header>

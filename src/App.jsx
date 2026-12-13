@@ -75,6 +75,23 @@ export function App() {
     handleNavigate(branchId);
   };
 
+  const handleJumpRoadmap = () => {
+    if (activeBrandId === 'origin') {
+      const el = document.getElementById('roadmap');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    setActiveBrandId('origin');
+    setScrollThemeId('origin');
+    window.location.hash = '#/';
+    setTimeout(() => {
+      const el = document.getElementById('roadmap');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   return (
     <div className="app-shell">
       <div className="ambient-backdrop" aria-hidden="true">
@@ -88,6 +105,7 @@ export function App() {
         activeHighlightId={themeBrandId}
         onSelectBranch={handleNavbarBranchSelect}
         onNavigateHome={() => handleNavigate('origin')}
+        onJumpRoadmap={handleJumpRoadmap}
       />
 
       <main className="main-content">

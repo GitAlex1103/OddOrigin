@@ -1,15 +1,91 @@
+export const ORG_STORY = {
+  eyebrow: 'Digital Org · Built Under One Roof',
+  headlineLead: 'Art, engineering, and competitive gaming —',
+  headlineAccent: 'built as one ecosystem.',
+  subhead:
+    'Odd Origin is the parent hub uniting three specialized branches. Instead of splitting creative work, software, and esports into disconnected silos, we build them side by side so every discipline sharpens the next.',
+  stats: [
+    { label: 'Branches', value: '03', note: 'Studios · Code · Team' },
+    { label: 'Stage', value: 'Day 1', note: 'Building in public' },
+    { label: 'Focus', value: '100%', note: 'Original IP & craft' },
+  ],
+  whyTitle: 'Why we built Odd Origin.',
+  whyLead:
+    'Most orgs treat design, code, and esports as separate worlds. We started Odd Origin because the best digital experiences happen when visual identity, real software, and competitive culture grow together from day one.',
+  principles: [
+    {
+      index: '01',
+      title: 'One Standard Across Disciplines',
+      detail:
+        'Whether it is a visual identity, a web platform, or a tournament roster, everything under Odd shares the same bar for polish and intentionality.',
+    },
+    {
+      index: '02',
+      title: 'Start Lean, Build Real Things',
+      detail:
+        'We do not pad our story with filler. We are early, focused, and shipping foundational systems, brand worlds, and tools step by step.',
+    },
+    {
+      index: '03',
+      title: 'Cross-Branch Momentum',
+      detail:
+        'Odd Studios shapes the visual world, Odd Code engineers the platforms and tools, and Odd Team brings it into live competitive arenas.',
+    },
+  ],
+};
+
+export const ROADMAP_ITEMS = [
+  {
+    id: 'hub-v1',
+    branchId: 'origin',
+    status: 'Live Now',
+    statusTone: 'live',
+    title: 'Odd Origin Flagship Hub',
+    detail:
+      'Public home base introducing our mission, unified brand architecture, and live entry points for all three branches.',
+  },
+  {
+    id: 'studios-drop',
+    branchId: 'studios',
+    status: 'In Progress',
+    statusTone: 'active',
+    title: 'Motion & Visual Identity Pack',
+    detail:
+      'Expanding the approved mascot systems into broadcast graphics, launch visuals, and motion templates for Odd releases.',
+  },
+  {
+    id: 'code-tools',
+    branchId: 'code',
+    status: 'In Progress',
+    statusTone: 'active',
+    title: 'First Web Apps & Dev Utilities',
+    detail:
+      'Shipping open-source frontend modules, interactive web tools, and the technical backbone powering future Odd launches.',
+  },
+  {
+    id: 'team-roster',
+    branchId: 'team',
+    status: 'Up Next',
+    statusTone: 'next',
+    title: 'Inaugural Competitive Roster & Scrims',
+    detail:
+      'Forming the first Odd Team competitive lineup, establishing match operations, and entering community tournaments.',
+  },
+];
+
 export const BRANDS = {
   origin: {
     id: 'origin',
     route: '/',
     name: 'Odd Origin',
     shortName: 'Origin',
-    role: 'Central Hub',
-    tagline: 'Where every Odd branch begins.',
+    role: 'Parent Hub',
+    status: 'Active Hub',
+    tagline: 'Where art, engineering, and competitive gaming converge.',
     summary:
-      'Odd Origin is the central hub uniting creative media, software engineering, and competitive esports under one cohesive identity.',
+      'Odd Origin is the parent hub uniting Odd Studios, Odd Code, and Odd Team under one cohesive identity.',
     description:
-      'Built on a deep void canvas with electric blue and crimson orbit accents, Odd Origin serves as the home base and launchpad for Odd Studios, Odd Code, and Odd Team.',
+      'Anchored on a deep void canvas with electric blue and crimson orbit accents, Odd Origin sets the direction, shared standards, and launchpad for every branch.',
     colors: {
       primary: '#237CFF',
       accent: '#DC143C',
@@ -34,17 +110,17 @@ export const BRANDS = {
       {
         title: 'Unified Ecosystem',
         detail:
-          'One parent identity connecting media production, software tools, and the people behind them.',
+          'One parent organization connecting media production, software engineering, and competitive esports.',
       },
       {
-        title: 'Distinct Branch Signatures',
+        title: 'Distinct Branch Craft',
         detail:
-          'Each branch keeps its own colorway, mascot expression, and craft while sharing the Odd foundation.',
+          'Each branch owns its specialty, colorway, and mascot expression while sharing the Odd foundation.',
       },
       {
-        title: 'Open Launchpad',
+        title: 'Built in Public',
         detail:
-          'A single entry point to explore releases, repositories, creative drops, and collaborations.',
+          'Transparent progress from day one — shipping real milestones as each branch grows.',
       },
     ],
   },
@@ -54,11 +130,13 @@ export const BRANDS = {
     name: 'Odd Studios',
     shortName: 'Studios',
     role: 'Creative & Media',
-    tagline: 'Visual worlds, motion, and liquid-ink craft.',
+    status: 'In Production',
+    tagline: 'Visual worlds, motion, and brand craft.',
     summary:
-      'The creative and media production branch — brand systems, artwork, video, motion, and visual storytelling.',
+      'The creative and media branch — shaping brand systems, artwork, video, and motion direction across every Odd release.',
     description:
-      'Odd Studios drives the visual and media direction across the Odd ecosystem, blending purple and crimson orbital energy with bold illustration and design.',
+      'Odd Studios defines how the Odd ecosystem looks and feels. Combining purple and crimson orbital energy with sharp illustration and motion, it builds the visual language behind our projects and broadcasts.',
+    nowBuilding: 'Developing motion graphics, broadcast overlays, and visual templates for upcoming launches.',
     colors: {
       primary: '#8B3DFF',
       accent: '#DC143C',
@@ -80,19 +158,19 @@ export const BRANDS = {
     },
     pillars: [
       {
-        title: 'Brand & Visual Identity',
+        title: 'Brand & Visual Systems',
         detail:
           'Mascot illustration, vector lockups, typography systems, and cohesive art direction.',
       },
       {
         title: 'Media & Motion',
         detail:
-          'Short-form edits, stream packages, trailers, and atmospheric visual assets.',
+          'Short-form edits, stream packages, launch trailers, and atmospheric visual assets.',
       },
       {
-        title: 'Digital Worlds',
+        title: 'Art Direction',
         detail:
-          'Concept boards, key art, and experimental creative direction for upcoming launches.',
+          'Concept boards, key art, and distinctive visual worlds for every Odd initiative.',
       },
     ],
   },
@@ -102,11 +180,13 @@ export const BRANDS = {
     name: 'Odd Code',
     shortName: 'Code',
     role: 'Software & Dev',
-    tagline: 'Web apps, developer tools, and binary precision.',
+    status: 'Shipping v1',
+    tagline: 'Web platforms, tools, and clean engineering.',
     summary:
-      'The engineering and software branch — shipping web platforms, interactive experiences, and practical dev tooling.',
+      'The software and engineering branch — building fast web applications, interactive experiences, and practical developer tools.',
     description:
-      'Odd Code turns ideas into fast, reliable software. Anchored by emerald green and electric yellow accents, it powers the web presence, apps, and open-source tools.',
+      'Odd Code turns concepts into real, maintainable software. Anchored by emerald green and electric yellow accents, it builds the web presence, interactive apps, and open repositories powering the org.',
+    nowBuilding: 'Building the Odd Origin web platform and preparing our first open-source utility repos.',
     colors: {
       primary: '#20DB8B',
       accent: '#E9D440',
@@ -130,17 +210,17 @@ export const BRANDS = {
       {
         title: 'Web & Interactive Apps',
         detail:
-          'Modern React interfaces, responsive frontends, and snappy user experiences.',
+          'Modern React interfaces, responsive frontends, and smooth user experiences.',
       },
       {
         title: 'Tools & Automation',
         detail:
-          'Developer utilities, CLI workflows, and clean modular architectures.',
+          'Developer utilities, workflow automation, and clean modular architectures.',
       },
       {
         title: 'Open Repositories',
         detail:
-          'Versioned builds, reproducible setups, and experiments hosted on GitHub.',
+          'Versioned builds, reproducible setups, and public code hosted on GitHub.',
       },
     ],
   },
@@ -150,11 +230,13 @@ export const BRANDS = {
     name: 'Odd Team',
     shortName: 'Team',
     role: 'Esports & Competitive',
+    status: 'Forming Roster',
     tagline: 'Competitive rosters, tournaments, and arena energy.',
     summary:
-      'The competitive gaming and esports branch — fielding rosters, tournament runs, and high-stakes play.',
+      'The competitive gaming and esports branch — fielding disciplined rosters, tournament runs, and high-stakes play.',
     description:
-      'Odd Team is the competitive esports arm of the hub. Marked by crimson smoke and violet accents, it unites rosters, tournament campaigns, and the competitive community.',
+      'Odd Team is the competitive esports arm of the hub. Marked by crimson smoke and violet accents, it unites players, tournament campaigns, and the competitive community around Odd.',
+    nowBuilding: 'Scouting inaugural players, organizing scrim blocks, and setting up tournament ops.',
     colors: {
       primary: '#DC143C',
       accent: '#8B3DFF',
@@ -183,7 +265,7 @@ export const BRANDS = {
       {
         title: 'Tournaments & Events',
         detail:
-          'Brackets, scrims, showmatches, and live tournament runs.',
+          'Brackets, scrims, showmatches, and organized live tournament runs.',
       },
       {
         title: 'Esports Community',
