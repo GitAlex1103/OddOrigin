@@ -3,6 +3,7 @@ import { ALL_BRAND_IDS, BRANCH_IDS, BRANDS } from './data/brands';
 import { Navbar } from './components/Navbar';
 import { HubView } from './components/HubView';
 import { BranchView } from './components/BranchView';
+import { IntroSequence } from './components/IntroSequence';
 
 function resolveBrandFromLocation() {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
@@ -19,6 +20,7 @@ function resolveBrandFromLocation() {
 export function App() {
   const [activeBrandId, setActiveBrandId] = useState(resolveBrandFromLocation);
   const [scrollThemeId, setScrollThemeId] = useState('origin');
+  const [showIntro, setShowIntro] = useState(() => resolveBrandFromLocation() === 'origin');
 
   const themeBrandId = activeBrandId === 'origin' ? scrollThemeId : activeBrandId;
   const themeBrand = BRANDS[themeBrandId] || BRANDS.origin;
@@ -92,8 +94,19 @@ export function App() {
     }, 60);
   };
 
+  const handleReplayIntro = () => {
+    setActiveBrandId('origin');
+    setScrollThemeId('origin');
+    window.location.hash = '#/';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setShowIntro(true);
+  };
+
   return (
     <div className="app-shell">
+      {showIntro && activeBrandId === 'origin' && (
+        <IntroSequence onComplete={() => setShowIntro(false)} />
+      )}
       <div className="ambient-backdrop" aria-hidden="true">
         <div className="ambient-orb ambient-orb--primary" />
         <div className="ambient-orb ambient-orb--accent" />
@@ -115,6 +128,7 @@ export function App() {
               activeScrollId={scrollThemeId}
               onScrollSectionChange={setScrollThemeId}
               onNavigate={handleNavigate}
+              introActive={showIntro}
             />
           ) : (
             <BranchView brand={pageBrand} onNavigate={handleNavigate} />
@@ -142,6 +156,13 @@ export function App() {
                 {BRANDS[id].name}
               </button>
             ))}
+            <button
+              type="button"
+              className="footer-link"
+              onClick={handleReplayIntro}
+            >
+              Replay Intro
+            </button>
           </div>
         </div>
       </footer>

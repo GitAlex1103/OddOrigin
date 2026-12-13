@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, Rocket } from 'lucide-react';
 import { ALL_BRAND_IDS, BRANCH_IDS, BRANDS, ORG_STORY, ROADMAP_ITEMS } from '../data/brands';
 
-export function HubView({ activeScrollId, onScrollSectionChange, onNavigate }) {
+export function HubView({ activeScrollId, onScrollSectionChange, onNavigate, introActive }) {
   const origin = BRANDS.origin;
 
   useEffect(() => {
@@ -107,9 +107,10 @@ export function HubView({ activeScrollId, onScrollSectionChange, onNavigate }) {
         <div className="hero-visual">
           <div className="hero-orbit-ring" aria-hidden="true" />
           <img
+            id="hero-mascot-target"
             src={origin.assets.mascot}
             alt="Odd Origin Mascot"
-            className="hero-mascot"
+            className={`hero-mascot ${introActive ? 'is-intro-hidden' : ''}`}
           />
           <div className="visual-meta-bar">
             <img src={origin.assets.symbolPrimary} alt="" className="visual-symbol" />

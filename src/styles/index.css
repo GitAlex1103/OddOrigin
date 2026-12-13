@@ -501,6 +501,195 @@ button {
   backface-visibility: hidden;
   filter: drop-shadow(0 16px 34px color-mix(in srgb, var(--primary) 32%, rgba(0, 0, 0, 0.72)));
   animation: floatMascot 6s ease-in-out infinite;
+  transition: opacity 220ms ease;
+}
+
+.hero-mascot.is-intro-hidden {
+  opacity: 0;
+  animation: none;
+}
+
+/* =========================================================
+   3-Beat Animated Intro Sequence
+   ========================================================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.intro-phase--settle {
+  pointer-events: none;
+}
+
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(35, 124, 255, 0.14) 0%,
+    rgba(11, 4, 18, 0.98) 55%,
+    #0b0412 100%
+  );
+  transition: opacity 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-phase--settle .intro-backdrop {
+  opacity: 0;
+}
+
+.intro-center-stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Beat 1: The orbital portal circle enters the screen */
+.intro-portal-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(220, 20, 60, 0.92);
+  box-shadow:
+    0 0 38px rgba(220, 20, 60, 0.45),
+    0 0 70px rgba(35, 124, 255, 0.35),
+    inset 0 0 42px rgba(35, 124, 255, 0.3);
+  animation: introCircleEnter 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-portal-inner-glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(35, 124, 255, 0.32) 0%,
+    rgba(220, 20, 60, 0.14) 52%,
+    transparent 74%
+  );
+  filter: blur(8px);
+}
+
+@keyframes introCircleEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-42vw, 18vh, 0) scale(0.22) rotate(-90deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.06) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.intro-phase--emerge .intro-portal-ring {
+  box-shadow:
+    0 0 54px rgba(220, 20, 60, 0.62),
+    0 0 95px rgba(35, 124, 255, 0.48),
+    inset 0 0 55px rgba(35, 124, 255, 0.42);
+}
+
+.intro-phase--settle .intro-portal-ring {
+  opacity: 0;
+  transform: scale(1.45);
+}
+
+/* Circular aperture so the ghost genuinely emerges from inside the circle */
+.intro-aperture {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: circle(146px at 50% 50%);
+  transition: clip-path 320ms ease;
+}
+
+.intro-phase--settle .intro-aperture {
+  clip-path: none;
+  overflow: visible;
+}
+
+/* Beat 2 & 3: Ghost rises from inside the circle, then settles into hero target */
+.intro-ghost-wrap {
+  width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 125px, 0) scale(0.42);
+  will-change: transform, opacity;
+}
+
+.intro-phase--emerge .intro-ghost-wrap {
+  animation: introGhostEmerge 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes introGhostEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 125px, 0) scale(0.42);
+  }
+  38% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.intro-phase--settle .intro-ghost-wrap {
+  opacity: 1;
+  animation: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 840ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-ghost-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 18px 42px rgba(35, 124, 255, 0.42));
+}
+
+.intro-skip-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  z-index: 101;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 243, 240, 0.18);
+  background: rgba(11, 4, 18, 0.65);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.intro-skip-btn:hover {
+  color: var(--cream);
+  border-color: rgba(248, 243, 240, 0.45);
 }
 
 .visual-meta-bar {
