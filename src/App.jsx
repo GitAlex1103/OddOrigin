@@ -20,7 +20,9 @@ function resolveBrandFromLocation() {
 export function App() {
   const [activeBrandId, setActiveBrandId] = useState(resolveBrandFromLocation);
   const [scrollThemeId, setScrollThemeId] = useState('origin');
-  const [showIntro, setShowIntro] = useState(() => resolveBrandFromLocation() === 'origin');
+  const [introState, setIntroState] = useState(() =>
+    resolveBrandFromLocation() === 'origin' ? 'playing' : 'done'
+  );
 
   const themeBrandId = activeBrandId === 'origin' ? scrollThemeId : activeBrandId;
   const themeBrand = BRANDS[themeBrandId] || BRANDS.origin;
@@ -99,13 +101,23 @@ export function App() {
     setScrollThemeId('origin');
     window.location.hash = '#/';
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setShowIntro(true);
+    setIntroState('playing');
   };
 
+  const shellIntroClass =
+    activeBrandId === 'origin' && introState === 'playing'
+      ? 'app-shell--intro-holding'
+      : activeBrandId === 'origin' && introState === 'exiting'
+        ? 'app-shell--intro-revealing'
+        : '';
+
   return (
-    <div className="app-shell">
-      {showIntro && activeBrandId === 'origin' && (
-        <IntroSequence onComplete={() => setShowIntro(false)} />
+    <div className={`app-shell ${shellIntroClass}`}>
+      {introState !== 'done' && activeBrandId === 'origin' && (
+        <IntroSequence
+          onStartExit={() => setIntroState('exiting')}
+          onComplete={() => setIntroState('done')}
+        />
       )}
       <div className="ambient-backdrop" aria-hidden="true">
         <div className="ambient-orb ambient-orb--primary" />
@@ -128,7 +140,7 @@ export function App() {
               activeScrollId={scrollThemeId}
               onScrollSectionChange={setScrollThemeId}
               onNavigate={handleNavigate}
-              introActive={showIntro}
+              introActive={introState === 'playing'}
             />
           ) : (
             <BranchView brand={pageBrand} onNavigate={handleNavigate} />

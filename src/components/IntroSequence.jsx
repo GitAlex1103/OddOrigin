@@ -1,20 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
-export function IntroSequence({ onComplete }) {
+export function IntroSequence({ onStartExit, onComplete }) {
   const [fadingOut, setFadingOut] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
-  const finishedRef = useRef(false);
+  const exitingRef = useRef(false);
 
-  const finishIntro = () => {
-    if (finishedRef.current) return;
-    finishedRef.current = true;
-    setFadingOut(true);
+  const startExit = (immediate = false) => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
     document.body.style.overflow = '';
+
+    if (immediate) {
+      onStartExit?.();
+      onComplete();
+      return;
+    }
+
+    setFadingOut(true);
+    onStartExit?.();
     setTimeout(() => {
       onComplete();
-    }, 680);
+    }, 1050);
   };
 
   useEffect(() => {
@@ -24,7 +32,7 @@ export function IntroSequence({ onComplete }) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      onComplete();
+      startExit(true);
       return undefined;
     }
 
@@ -36,28 +44,28 @@ export function IntroSequence({ onComplete }) {
       const playPromise = videoEl.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // If autoplay is blocked by browser policy, gracefully reveal homepage
-          finishIntro();
+          startExit(true);
         });
       }
     }
 
     // Safety fallback so overlay can never get stuck
     const fallbackTimer = setTimeout(() => {
-      finishIntro();
-    }, 6500);
+      startExit(false);
+    }, 6200);
 
     return () => {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prevOverflow;
     };
-  }, [onComplete]);
+  }, []);
 
   const handleTimeUpdate = () => {
     const videoEl = videoRef.current;
-    if (!videoEl || finishedRef.current) return;
-    if (videoEl.duration && videoEl.currentTime >= Math.min(4.25, videoEl.duration - 0.75)) {
-      finishIntro();
+    if (!videoEl || exitingRef.current) return;
+    // Start the handoff while the Odd Origin lockup is at peak glow, before the video's own black fade
+    if (videoEl.duration && videoEl.currentTime >= Math.min(3.85, videoEl.duration - 1.15)) {
+      startExit(false);
     }
   };
 
@@ -67,13 +75,6 @@ export function IntroSequence({ onComplete }) {
     const nextMuted = !isMuted;
     videoEl.muted = nextMuted;
     setIsMuted(nextMuted);
-  };
-
-  const handleSkip = () => {
-    if (finishedRef.current) return;
-    finishedRef.current = true;
-    document.body.style.overflow = '';
-    onComplete();
   };
 
   return (
@@ -91,8 +92,8 @@ export function IntroSequence({ onComplete }) {
         playsInline
         preload="auto"
         onTimeUpdate={handleTimeUpdate}
-        onEnded={finishIntro}
-        onError={finishIntro}
+        onEnded={() => startExit(false)}
+        onError={() => startExit(true)}
       />
 
       {!fadingOut && (
@@ -106,7 +107,11 @@ export function IntroSequence({ onComplete }) {
             {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             <span>{isMuted ? 'Unmute' : 'Sound On'}</span>
           </button>
-          <button type="button" className="intro-control-btn" onClick={handleSkip}>
+          <button
+            type="button"
+            className="intro-control-btn"
+            onClick={() => startExit(false)}
+          >
             Skip intro
           </button>
         </div>

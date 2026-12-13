@@ -510,7 +510,7 @@ button {
 }
 
 /* =========================================================
-   Full-Screen Video Intro Overlay
+   Full-Screen Video Intro + Seamless Homepage Handoff
    ========================================================= */
 .intro-overlay {
   position: fixed;
@@ -524,13 +524,69 @@ button {
     radial-gradient(circle at 82% 82%, rgba(220, 20, 60, 0.22), transparent 48%),
     #060913;
   opacity: 1;
-  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1);
+  filter: blur(0px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-video-overlay.is-fading-out {
   opacity: 0;
-  transform: scale(1.02);
+  transform: scale(1.07);
+  filter: blur(14px);
   pointer-events: none;
+}
+
+/* Choreographed homepage entrance during intro handoff */
+.app-shell .navbar,
+.app-shell .hero > div:first-child,
+.app-shell .hero-visual,
+.app-shell .hero-stats {
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell--intro-holding .navbar {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+}
+
+.app-shell--intro-holding .hero > div:first-child {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(6px);
+}
+
+.app-shell--intro-holding .hero-visual {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+  filter: blur(10px);
+}
+
+.app-shell--intro-holding .hero-stats {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.app-shell--intro-revealing .navbar {
+  transition-delay: 80ms;
+}
+
+.app-shell--intro-revealing .hero > div:first-child {
+  transition-delay: 160ms;
+}
+
+.app-shell--intro-revealing .hero-visual {
+  transition-delay: 120ms;
+}
+
+.app-shell--intro-revealing .hero-stats {
+  transition-delay: 280ms;
 }
 
 .intro-video {
