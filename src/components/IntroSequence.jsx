@@ -75,29 +75,6 @@ export function IntroSequence({ onStartExit, onComplete }) {
         <div className="intro-starfield" />
       </div>
 
-      {/* Tilted vector orbital trace matching the exact angle of the Odd Origin logo's red ring */}
-      <svg
-        className={`intro-orbit-svg ${showLockup ? 'is-faded' : ''}`}
-        viewBox="0 0 360 180"
-        fill="none"
-        aria-hidden="true"
-      >
-        <ellipse
-          cx="180"
-          cy="90"
-          rx="148"
-          ry="54"
-          className="intro-orbit-track"
-        />
-        <ellipse
-          cx="180"
-          cy="90"
-          rx="148"
-          ry="54"
-          className="intro-orbit-comet"
-        />
-      </svg>
-
       {/* Responsive lockup: Ring swoops in -> Ghost rises out of ring -> Wordmark & tagline expand */}
       <div className={`intro-lockup ${showLockup ? 'is-expanded' : ''}`}>
         <div className="intro-brand-mark">
