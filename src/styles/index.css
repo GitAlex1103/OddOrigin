@@ -1519,3 +1519,236 @@ button {
     padding: 48px 0;
   }
 }
+
+
+/* No Dawn Flagship Showcase (Odd Studios) */
+.nodawn-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 36px;
+}
+
+.nodawn-overview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.nodawn-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nodawn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  background: rgba(139, 61, 255, 0.16);
+  border: 1px solid rgba(139, 61, 255, 0.36);
+}
+
+.nodawn-badge--accent {
+  background: rgba(220, 20, 60, 0.14);
+  border-color: rgba(220, 20, 60, 0.36);
+}
+
+.nodawn-lead {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+.nodawn-systems {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.nodawn-system-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(248, 243, 240, 0.07);
+}
+
+.nodawn-system-item h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--cream);
+}
+
+.nodawn-system-item p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.nodawn-links {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.nodawn-overview-shot {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.nodawn-overview-shot img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.nodawn-shot-caption {
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
+  border-top: 1px solid var(--border);
+  background: rgba(11, 4, 18, 0.7);
+}
+
+.nodawn-roster-block {
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.nodawn-roster-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.nodawn-roster-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--cream);
+}
+
+.nodawn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nodawn-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.nodawn-tab:hover {
+  background: var(--surface-hover);
+  color: var(--cream);
+}
+
+.nodawn-tab--active {
+  background: rgba(139, 61, 255, 0.22);
+  border-color: var(--primary);
+  color: var(--cream);
+}
+
+.nodawn-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.nodawn-spotlight-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(248, 243, 240, 0.12);
+  background: #141114;
+}
+
+.nodawn-spotlight-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nodawn-spotlight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nodawn-mob-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--cream);
+}
+
+.nodawn-mob-desc {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.96rem;
+}
+
+.nodawn-mob-trait {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(220, 20, 60, 0.09);
+  border: 1px solid rgba(220, 20, 60, 0.28);
+}
+
+.nodawn-trait-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f38ba0;
+}
+
+.nodawn-trait-value {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .nodawn-overview,
+  .nodawn-spotlight {
+    grid-template-columns: 1fr;
+  }
+}

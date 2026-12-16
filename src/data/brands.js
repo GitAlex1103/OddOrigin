@@ -45,6 +45,15 @@ export const ROADMAP_ITEMS = [
       'Public home base introducing our mission, unified brand architecture, and live entry points for all three branches.',
   },
   {
+    id: 'no-dawn',
+    branchId: 'studios',
+    status: 'In Production',
+    statusTone: 'active',
+    title: 'No Dawn — Co-Op Survival Horror (UE 5.9)',
+    detail:
+      'Building our flagship first-person hospital survival horror slice: 2–6 player LAN co-op, blood economy, K-9 companion, grapple pile-ons, and a 5-character mutated infected roster.',
+  },
+  {
     id: 'studios-drop',
     branchId: 'studios',
     status: 'In Progress',
@@ -136,7 +145,8 @@ export const BRANDS = {
       'The creative and media branch — shaping brand systems, artwork, video, and motion direction across every Odd release.',
     description:
       'Odd Studios defines how the Odd ecosystem looks and feels. Combining purple and crimson orbital energy with sharp illustration and motion, it builds the visual language behind our projects and broadcasts.',
-    nowBuilding: 'Developing motion graphics, broadcast overlays, and visual templates for upcoming launches.',
+    nowBuilding:
+      'Producing No Dawn (UE 5.9 co-op survival horror — Flatline hospital slice & 5 mutated infected sculpts) alongside Odd motion and broadcast systems.',
     colors: {
       primary: '#8B3DFF',
       accent: '#DC143C',
@@ -274,6 +284,81 @@ export const BRANDS = {
       },
     ],
   },
+};
+
+export const NO_DAWN_SHOWCASE = {
+  title: 'No Dawn',
+  tagline: 'Grounded hospital survival horror. Blood is currency, teamwork is survival.',
+  engine: 'Unreal Engine 5.9 · C++',
+  genre: '1–6 Player Co-Op Survival Horror',
+  summary:
+    'Set in the quarantined Flatline hospital courtyard and reception wing, No Dawn pairs tactical first-person gunplay with grounded human anatomy, physical board-by-board barricade breaches, Resident Evil-style blood harvesting, an unlockable K-9 partner, and escalating parasitic mutations.',
+  heroImage: './assets/studios/no-dawn/flatline.jpg',
+  docsUrl: 'https://github.com/GitAlex1103/OddOrigin/tree/main/docs/no-dawn',
+  pillars: [
+    {
+      title: 'Transferable Blood Economy',
+      detail:
+        'Harvest blood pools from fallen infected, share 100 mL directly with teammates, infuse weapons in Reception, or unlock your own K-9 Unit.',
+    },
+    {
+      title: 'Barricade Pulls & 3-Zombie Pile-Ons',
+      detail:
+        'Stand too close to slatted boards and hosts pull you in; close-range grapples call nearby infected to pile on until 3 latch and overwhelm you.',
+    },
+    {
+      title: 'Parasitic Host Roster',
+      detail:
+        'Five distinct mutated infected archetypes sculpted in Blender 5.3.1 alongside a free-roaming Goop parasite crawler built for wall-climb traversal.',
+    },
+  ],
+  roster: [
+    {
+      id: 'backwash',
+      name: 'Backwash',
+      role: 'Low-Crawl Reservoir Host',
+      mutation: 'Three translucent dorsal amber bio-membrane sacs with submerged tissue cores & corrosive runoff slick',
+      description:
+        'A low-profile crawling female host whose back has ruptured into three fluid-filled reservoirs, leaving glistening slick trails across hospital tile and wet asphalt.',
+      image: './assets/studios/no-dawn/backwash.jpg',
+    },
+    {
+      id: 'bulkhead',
+      name: 'Bulkhead',
+      role: 'Heavy Bruiser & Breacher',
+      mutation: 'Distended translucent abdominal membrane, reinforced fibrous right impact arm & black-goo regurgitation',
+      description:
+        'Built to smash through fortified hospital choke points. Features a 24 fps 3-clip motion study covering heavy walk, anticipation-to-braking charge, and pressurized bile heave.',
+      image: './assets/studios/no-dawn/bulkhead.jpg',
+    },
+    {
+      id: 'stitch',
+      name: 'Stitch',
+      role: 'Web-Tension Trapper',
+      mutation: 'Glossy bio-slime cable webs stretched taut between splayed hands across exposed ribcage biomass',
+      description:
+        'An emaciated screamer in shredded workwear that strings viscous dark filament cables across doorways and ambulance bays to snare retreating survivors.',
+      image: './assets/studios/no-dawn/stitch.jpg',
+    },
+    {
+      id: 'replay',
+      name: 'Replay',
+      role: 'Arachnid Puppet Host',
+      mutation: 'Translucent dorsal arachnid bulb extending six articulated chitinous spider legs fore and aft',
+      description:
+        'A mechanic-jumpsuit host locked in an eerie upturned trance while the dorsal parasite steers her frame and extends six bladed spider limbs around corridors.',
+      image: './assets/studios/no-dawn/replay.jpg',
+    },
+    {
+      id: 'screamer',
+      name: 'Screamer',
+      role: 'Vocal-Rupture Shrieker',
+      mutation: 'Hyper-distended screaming jaw & multi-lobed translucent crimson-amber throat resonance pouch',
+      description:
+        'Arches backward with bare clawed hands beside its temples, inflating a veined thoracic vocal sac to rally nearby hosts and disorient survivors at close quarters.',
+      image: './assets/studios/no-dawn/screamer.jpg',
+    },
+  ],
 };
 
 export const BRANCH_IDS = ['studios', 'code', 'team'];

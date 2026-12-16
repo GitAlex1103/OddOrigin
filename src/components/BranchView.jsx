@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { BRANCH_IDS, BRANDS } from '../data/brands';
 import { BrandKitSection } from './BrandKitSection';
+import { NoDawnShowcase } from './NoDawnShowcase';
 
 export function BranchView({ brand, onNavigate }) {
   const siblingBranches = BRANCH_IDS.filter((id) => id !== brand.id).map((id) => BRANDS[id]);
@@ -28,7 +29,13 @@ export function BranchView({ brand, onNavigate }) {
           </h1>
           <p className="hero-lead">{brand.description}</p>
           <div className="hero-actions">
-            <a href="#focus" className="btn btn-primary">
+            {brand.id === 'studios' && (
+              <a href="#no-dawn" className="btn btn-primary">
+                <span>Explore No Dawn</span>
+                <ArrowRight size={17} />
+              </a>
+            )}
+            <a href="#focus" className={brand.id === 'studios' ? 'btn btn-secondary' : 'btn btn-primary'}>
               <span>Focus Areas</span>
               <ArrowRight size={17} />
             </a>
@@ -47,6 +54,8 @@ export function BranchView({ brand, onNavigate }) {
           />
         </div>
       </section>
+
+      {brand.id === 'studios' && <NoDawnShowcase />}
 
       <section className="section" id="focus">
         <div className="section-header">
